@@ -55,7 +55,7 @@
         pkgs.jq # command-line JSON processor
         pkgs.go
         pkgs.nodejs
-        pkgs.nodePackages.typescript
+        pkgs.typescript
         pkgs.lmstudio
         pkgs-unstable.hugo
       ];
