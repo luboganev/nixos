@@ -150,9 +150,6 @@
     startAgent = true;
     enableAskPassword = true;
   };
-  environment.variables = {
-    SSH_ASKPASS_REQUIRE = "prefer";
-  };
 
   # Setup daemon for lact
   systemd.packages = with pkgs; [ lact ];
@@ -171,6 +168,14 @@
     automatic = true;
     dates="weekly";
     options="--delete-older-than 14d";
+  };
+
+  #Environment variables
+  environment.variables = {
+    # ssh setup
+    SSH_ASKPASS_REQUIRE = "prefer";
+    # nvidia setup
+    __GL_SHADER_DISK_CACHE_SIZE = "21474836480"; # 20GB nvidia shader cache
   };
 
   # This value determines the NixOS release from which the default
