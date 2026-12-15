@@ -1,17 +1,9 @@
-{ config, lib, pkgs, ... }:
+{ config, pkgs, ... }:
+
 {
-  imports =
-    [
-      ./hardware-configuration.nix
-    ];
-
-  # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-
   # Networking
   networking.networkmanager.enable = true;
-  networking.hostName = "nixos";
+  # hostname is in the dedicated machine config
 
   # Bluetooth
   hardware.bluetooth = {
@@ -37,7 +29,7 @@
   };
 
   # Time zone
-  time.timeZone = "Europe/Sofia";
+  # time zone is in the dedicated machine config
 
   # Localization
   i18n.defaultLocale = "en_US.UTF-8";
@@ -102,14 +94,11 @@
     enable = true;
     enable32Bit = true; # will be needed by some games i.e. Witcher 3
   };
-  boot.initrd.kernelModules = [ "amdgpu" ];
-  services.xserver.videoDrivers = [ "amdgpu" ];
 
   # Gaming
   # adding those to packages isn't enough for some permissions reasons
   programs.gamemode.enable = true;
   programs.gamescope.enable = true;
-
 
   # Install firefox.
   programs.firefox.enable = true;
@@ -122,7 +111,7 @@
   environment.systemPackages = with pkgs; [
     git
     bat
-    lact # Linux GPU Configuration Tool for AMD and NVIDIA.
+    lact # Linux GPU Configuration Tool for AMD and NVIDIA
   ];
 
   # ssh
@@ -130,16 +119,12 @@
     startAgent = true;
     enableAskPassword = true;
   };
-  environment.variables = {
-    SSH_ASKPASS_REQUIRE = "prefer";
-  };
 
   # Setup daemon for lact
   systemd.packages = with pkgs; [ lact ];
   systemd.services.lactd.wantedBy = ["multi-user.target"];
 
-  # Enable flakes
-    nix.settings = {
+  nix.settings = {
     # Enable flakes (can be also done in home manager but we do it here)
     experimental-features = [ "nix-command" "flakes" ];
     # The store will be optimised during every build.
@@ -154,12 +139,9 @@
     options="--delete-older-than 14d";
   };
 
-  # This value determines the NixOS release from which the default
-  # settings for stateful data, like file locations and database versions
-  # on your system were taken. It‘s perfectly fine and recommended to leave
-  # this value at the release version of the first install of this system.
-  # Before changing this value read the documentation for this option
-  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "25.05"; # Did you read the comment?
-
+  #Environment variables
+  environment.variables = {
+    # ssh setup
+    SSH_ASKPASS_REQUIRE = "prefer";
+  };
 }

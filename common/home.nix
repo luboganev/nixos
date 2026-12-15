@@ -1,9 +1,9 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   home.username = "luboganev";
   home.homeDirectory = "/home/luboganev";
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 
   home.packages = with pkgs; [
     kdePackages.kate
@@ -35,17 +35,21 @@
         name = "Lyubomir Ganev";
         email = "luboganev@gmail.com";
       };
+      init = {
+        defaultBranch = "main";
+      };
     };
   };
 
   programs.bash = {
     enable = true;
     shellAliases = {
-      nrs = "echo Copying to dotfiles; cp /etc/nixos/* ~/nixos-dotfiles/; echo Doing rebuild switch...; sudo nixos-rebuild switch";
+      # Automatically selects host based on current hostname
+      nrs = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#";
     };
   };
 
   home.sessionVariables = {
-    STEAM_EXTRA_COMPACT_TOOLS_PATHS = "\${HOME}/.steam/root/compatibilitytools.d"; # for protonup command
+    STEAM_EXTRA_COMPAT_TOOLS_PATHS = "\${HOME}/.steam/root/compatibilitytools.d"; # for protonup command
   };
 }
